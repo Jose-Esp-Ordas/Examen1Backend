@@ -1,4 +1,5 @@
-[
+from producto import db,Producto
+productos = [
   { "id": 1, "nombre": "Leche Lala 1L", "precio": 25, "stock": 100, "categoria": "Lácteos" },
   { "id": 2, "nombre": "Pan Bimbo Blanco", "precio": 38, "stock": 80, "categoria": "Panadería" },
   { "id": 3, "nombre": "Huevos San Juan 18 pzas", "precio": 65, "stock": 60, "categoria": "Abarrotes" },
@@ -20,3 +21,14 @@
   { "id": 19, "nombre": "Cloro Cloralex 1L", "precio": 22, "stock": 40, "categoria": "Limpieza" },
   { "id": 20, "nombre": "Croquetas Pedigree 2kg", "precio": 120, "stock": 20, "categoria": "Mascotas" }
 ]
+
+#To do cargar datos del Json
+for p in productos:
+    nuevo = Producto(
+        nombre = p["nombre"] ,
+        precio = p["precio"],
+        stock = p["stock"],
+        categoria = p["categoria"] 
+    )
+    db.session.add(nuevo)
+    db.session.commit()
